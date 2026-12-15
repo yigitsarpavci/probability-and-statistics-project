@@ -31,3 +31,14 @@ jobs:
               assert not any(o.output_type == "error" for o in c.outputs), f"code cell {i} has an error output"
           print(f"OK: {len(nb.cells)} cells, {len(code)} code cells, all executed without errors")
           PY
+
+  rerun:
+    name: Notebook re-executes from the data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt nbconvert ipykernel
+      - run: jupyter nbconvert --to notebook --execute Operation_Sentinel.ipynb --output /tmp/executed.ipynb

@@ -6,7 +6,7 @@
 
 A statistical analysis of a fictional survivor settlement, written as one executed Jupyter notebook ([`Operation_Sentinel.ipynb`](Operation_Sentinel.ipynb)) with Python, NumPy, pandas and SciPy. Seven tasks, each with the method, the code, the output and a plain-language conclusion for the decision makers: arrival modeling, capacity planning, Naive Bayes classification, hypothesis testing, regression, the Central Limit Theorem and a forecast.
 
-This was the course project of CMPE 343 (Probability and Statistics) at Boğaziçi University, completed in a group of three. The notebook is saved with all outputs, so every table and plot can be read on GitHub without running anything.
+This was the course project of CMPE 343 (Probability and Statistics) at Boğaziçi University. The notebook is saved with all outputs, so every table and plot can be read on GitHub without running anything.
 
 ---
 
@@ -48,14 +48,14 @@ The final section of the notebook turns the seven results into one recommendatio
 
 ## Running it
 
-The notebook reads seven CSV files that belong to the course and are **not** redistributed here (`survivor_arrivals`, `categorical_characteristics`, `continuous_characteristics`, `method_A_scores`, `method_B_scores`, `ayih_trend_history`, `screening_times`). With the files in a `Datasets/` folder next to the notebook:
+The seven CSV files of the project are in [`Datasets/`](Datasets), so the notebook runs as it is:
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook Operation_Sentinel.ipynb   # run all cells, top to bottom
 ```
 
-Python 3.10 or newer. Without the data you can still read every result in the saved notebook.
+Python 3.10 or newer. A fixed seed makes every run give the same numbers, and CI re-executes the whole notebook on each push.
 
 ---
 
