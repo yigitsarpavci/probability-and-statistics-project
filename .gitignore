@@ -1,0 +1,7 @@
+.ipynb_checkpoints/
+__pycache__/
+# Course-supplied data is not redistributed here (see README)
+Datasets/
+*.csv
+.DS_Store
+._*

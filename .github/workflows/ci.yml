@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  notebook:
+    name: Notebook is valid and has clean outputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install nbformat
+      - name: Validate the notebook, check that every code cell ran without errors
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb = nbformat.read("Operation_Sentinel.ipynb", as_version=4)
+          nbformat.validate(nb)
+          code = [c for c in nb.cells if c.cell_type == "code"]
+          assert code, "no code cells"
+          for i, c in enumerate(code):
+              assert c.execution_count is not None, f"code cell {i} was never executed"
+              assert not any(o.output_type == "error" for o in c.outputs), f"code cell {i} has an error output"
+          print(f"OK: {len(nb.cells)} cells, {len(code)} code cells, all executed without errors")
+          PY
